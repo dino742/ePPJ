@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PLAN DE PREVENTION JOURNALIER</title>
+    <style>
+        :root {
+            --primary-color: #000;
+            --bg-color: #525659;
+            --paper-bg: #fff;
+            --border-color: #000;
+            --red-border: #d9534f;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8px;
+            color: #000;
+        }
+
+        /* Top Bar Actions */
+        .action-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: #222;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .action-bar h1 {
+            font-size: 14px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            background: #337ab7;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-success { background: #5cb85c; }
+        .btn-warning { background: #f0ad4e; }
+        .btn-danger { background: #d9534f; }
+        .btn-secondary { background: #6c757d; }
+
+        .btn:hover { opacity: 0.9; }
+
+        /* A4 Paper Simulation */
+        .page-container {
+            padding-top: 60px;
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .paper {
+            background: var(--paper-bg);
+            width: 210mm;
+            min-height: 297mm;
+            padding: 5mm;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* Form Table Layout */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        td, th {
+            border: 1px solid var(--border-color);
+            padding: 1px 3px;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        .no-border { border: none !important; }
+        .border-left { border-left: 1px solid var(--border-color); }
+        .border-right { border-right: 1px solid var(--border-color); }
+        .border-top { border-top: 1px solid var(--border-color); }
+        .border-bottom { border-bottom: 1px solid var(--border-color); }
+
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .bold { font-weight: bold; }
+        .uppercase { text-transform: uppercase; }
+        .italic { font-style: italic; }
+
+        .bg-light-grey { background-color: #e6e6e6; }
+        .bg-grey { background-color: #cccccc; }
+
+        /* Inputs Styling */
+        input[type="text"], input[type="date"], input[type="time"], textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 9px;
+            padding: 1px;
+            color: #000080; /* Blue ink color */
+            font-weight: 600;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            background-color: #e8f0fe;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        /* Custom Checkbox */
+        .checkbox-cell {
+            text-align: center;
+            width: 15px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 11px;
+            height: 11px;
+            cursor: pointer;
+            margin: 0;
+            vertical-align: middle;
+        }
+
+        /* Specific Sections */
+        .doc-header {
+            border: 2px solid #000;
+            margin-bottom: 3px;
+        }
+
+        .number-box {
+            border: 2px solid #000;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 2px 5px;
+            text-align: center;
+        }
+
+        .title-box {
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 7.5px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .red-border-box {
+            border: 2px solid #d9534f;
+            padding: 2px;
+        }
+
+        /* Emergency Icons */
+        .emergency-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        .emergency-btn {
+            background: #2b4b7c;
+            color: white;
+            border-radius: 3px;
+            padding: 2px 4px;
+            font-weight: bold;
+            font-size: 9px;
+            width: 23%;
+            text-align: center;
+        }
+
+        .emergency-btn.green { background: #2e7d32; }
+        .emergency-btn.red { background: #c62828; }
+
+        /* Signature Pad Popup Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .signature-canvas {
+            border: 1px solid #000;
+            background: #f9f9f9;
+            touch-action: none;
+            cursor: crosshair;
+            width: 100%;
+            height: 180px;
+        }
+
+        .sig-preview {
+            width: 100%;
+            height: 25px;
+            object-fit: contain;
+            cursor: pointer;
+        }
+
+        .sig-placeholder {
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-style: italic;
+            cursor: pointer;
+            border: 1px dashed #aaa;
+            background: #fafafa;
+        }
+
+        /* Print Settings */
+        @media print {
+            .action-bar, .modal { display: none !important; }
+            body { background: white; }
+            .page-container { padding: 0; }
+            .paper {
+                box-shadow: none;
+                width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 5mm;
+            }
+            input[type="text"], input[type="date"], input[type="time"], textarea {
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP CONTROL BAR -->
+    <div class="action-bar">
+        <h1>PLAN DE PRÉVENTION JOURNALIER (PPJ)</h1>
+        <div class="btn-group">
+            <button class="btn btn-warning" onclick="duplicatePrevious()">📋 Reprendre précédent</button>
+            <button class="btn btn-danger" onclick="clearForm()">🗑️ Effacer</button>
+            <button class="btn btn-success" onclick="saveData()">💾 Enregistrer</button>
+            <button class="btn" onclick="window.print()">📄 Imprimer / Export PDF</button>
+        </div>
+    </div>
+
+    <!-- MAIN FORM / A4 CANVAS -->
+    <div class="page-container">
+        <div class="paper" id="ppj-form">
+            
+            <!-- HEADER -->
+            <table class="doc-header">
+                <tr>
+                    <td style="width: 22%;" class="text-center bg-light-grey">
+                        <div style="font-size: 8px;">N°</div>
+                        <div class="number-box"><input type="text" value="A 0981190" style="font-weight: bold; font-size: 13px; text-align: center;"></div>
+                    </td>
+                    <td style="width: 53%;" class="text-center">
+                        <div class="title-box">PLAN DE PREVENTION JOURNALIER</div>
+                        <div class="subtitle">Document à utiliser pour les travaux en station-service : <b>à remplir conjointement par le responsable de la station (ou son représentant)</b></div>
+                        <div class="subtitle">Et par la / les entreprise(s) extérieure(s) intervenante(s) et <b>obligatoirement avant le début des travaux</b></div>
+                    </td>
+                    <td style="width: 25%;" class="bg-light-grey">
+                        <div class="bold">DATE des travaux :</div>
+                        <input type="date" id="date_travaux" style="font-size: 11px; font-weight: bold;">
+                    </td>
+                </tr>
+            </table>
+
+            <!-- ENTREPRISES -->
+            <table style="margin-bottom: 3px;">
+                <tr class="bg-light-grey">
+                    <td style="width: 35%;" class="bold text-center">Entreprise utilisatrice (station-service)</td>
+                    <td style="width: 45%;" class="bold text-center">Nom de l'entreprise Extérieure</td>
+                    <td style="width: 10%;" class="bold text-center">Entreprise principale</td>
+                    <td style="width: 10%;" class="bold text-center">Entreprise sous-traitante</td>
+                </tr>
+                <tr>
+                    <td rowspan="6" style="vertical-align: top;">
+                        <div class="italic grey-text" style="font-size: 7px;">cachet commercial de la station-service</div>
+                        <textarea id="cachet_station" rows="5" placeholder="Saisir cachet ou infos station..."></textarea>
+                    </td>
+                    <td>1- <input type="text" id="ext_name_1"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_p_1"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_st_1"></td>
+                </tr>
+                <tr>
+                    <td>2- <input type="text" id="ext_name_2"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_p_2"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_st_2"></td>
+                </tr>
+                <tr>
+                    <td>3- <input type="text" id="ext_name_3"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_p_3"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_st_3"></td>
+                </tr>
+                <tr>
+                    <td>4- <input type="text" id="ext_name_4"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_p_4"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_st_4"></td>
+                </tr>
+                <tr>
+                    <td>5- <input type="text" id="ext_name_5"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_p_5"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_st_5"></td>
+                </tr>
+                <tr>
+                    <td>6- <input type="text" id="ext_name_6"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_p_6"></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="ext_st_6"></td>
+                </tr>
+            </table>
+
+            <!-- OPERATION A EFFECTUER -->
+            <table style="margin-bottom: 3px;">
+                <tr class="bg-light-grey">
+                    <td colspan="4" class="bold text-center">OPÉRATION À EFFECTUER</td>
+                </tr>
+                <tr>
+                    <td style="width: 50%;">Emplacement prévu : <input type="text" id="emplacement" style="width: 70%;"></td>
+                    <td style="width: 25%;">Début d'intervention : <input type="time" id="heure_debut"></td>
+                    <td style="width: 25%;">Fin d'intervention prévue : <input type="time" id="heure_fin"></td>
+                </tr>
+                <tr>
+                    <td colspan="2">Description : <input type="text" id="description_op" style="width: 80%;"></td>
+                    <td>N° mode opératoire : <input type="text" id="mode_operatoire" style="width: 50%;"></td>
+                </tr>
+            </table>
+
+            <!-- RISQUES D'INTERFERENCE -->
+            <table style="margin-bottom: 3px;">
+                <tr class="bg-light-grey">
+                    <td colspan="2" class="bold text-center">RISQUES D'INTERFÉRENCE AVEC L'OPÉRATION</td>
+                </tr>
+                <tr>
+                    <td style="width: 50%;">
+                        <div><input type="checkbox" id="depotage"> Dépotage prévu à : <input type="time" id="heure_depotage" style="width: 60px;"></div>
+                        <div><input type="checkbox" id="presence_gaz"> Présence dans la zone de Travail de : bouteilles de gaz, fûts...</div>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;" class="red-border-box">
+                        <div class="bold red-text">Autres travaux prévus ce jour :</div>
+                        <textarea id="autres_travaux" rows="2"></textarea>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- MESURES ET CAS D'URGENCE HEADER -->
+            <table style="margin-bottom: 3px;">
+                <tr class="bg-light-grey">
+                    <td style="width: 60%;" class="bold text-center">MESURES DE SECURITE OBLIGATOIRES POUR TOUS LES TRAVAUX</td>
+                    <td style="width: 40%;" class="bold text-center">EN CAS D'URGENCE</td>
+                </tr>
+                <tr>
+                    <td class="text-center" style="padding: 3px;">
+                        <span style="font-size: 16px; margin: 0 5px;">🚭 🚯 🥾 🦺 ⛑️ 🥽 ⚠️</span>
+                    </td>
+                    <td>
+                        <div class="emergency-grid">
+                            <div class="emergency-btn">15<br><span style="font-size:6px;">SAMU</span></div>
+                            <div class="emergency-btn">17<br><span style="font-size:6px;">Police</span></div>
+                            <div class="emergency-btn red">18<br><span style="font-size:6px;">Pompiers</span></div>
+                            <div class="emergency-btn green">112<br><span style="font-size:6px;">Urgences</span></div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 3 COLUMNS SECTION: NATURE DU TRAVAIL / NATURE DES RISQUES / PREVENTIONS -->
+            <table style="margin-bottom: 3px;">
+                <tr class="bg-light-grey">
+                    <td style="width: 33%;" class="bold text-center">NATURE DU TRAVAIL</td>
+                    <td style="width: 33%;" class="bold text-center">NATURE DES RISQUES</td>
+                    <td style="width: 34%;" class="bold text-center">FORMATIONS / HABILITATIONS & MESURES PREVENTIVES</td>
+                </tr>
+                <tr>
+                    <!-- COL 1: NATURE DU TRAVAIL -->
+                    <td style="vertical-align: top; padding: 0;">
+                        <table>
+                            <tr><td>Travaux sur appareil de distribution</td><td class="checkbox-cell"><input type="checkbox" id="nat_1"></td></tr>
+                            <tr><td>Nettoyage de la piste</td><td class="checkbox-cell"><input type="checkbox" id="nat_2"></td></tr>
+                            <tr><td>Travail sur équipements électriques</td><td class="checkbox-cell"><input type="checkbox" id="nat_3"></td></tr>
+                            <tr><td>Travaux de plomberie</td><td class="checkbox-cell"><input type="checkbox" id="nat_4"></td></tr>
+                            <tr><td>Travaux de peinture</td><td class="checkbox-cell"><input type="checkbox" id="nat_5"></td></tr>
+                            <tr><td>Perçage, meulage, découpage, soudage, décapage</td><td class="checkbox-cell"><input type="checkbox" id="nat_6"></td></tr>
+                            <tr><td>Levage</td><td class="checkbox-cell"><input type="checkbox" id="nat_7"></td></tr>
+                            <tr><td>Travaux sur tuyauterie</td><td class="checkbox-cell"><input type="checkbox" id="nat_8"></td></tr>
+                            <tr><td>Vidange/dégazage/nettoyage cuve hydrocarbures</td><td class="checkbox-cell"><input type="checkbox" id="nat_9"></td></tr>
+                            <tr><td>Vidange/dégazage/brûlage/nettoyage cuve GPLc</td><td class="checkbox-cell"><input type="checkbox" id="nat_10"></td></tr>
+                            <tr><td>Ré-épreuve cuve</td><td class="checkbox-cell"><input type="checkbox" id="nat_11"></td></tr>
+                            <tr><td>Fouille / terrassement</td><td class="checkbox-cell"><input type="checkbox" id="nat_12"></td></tr>
+                            <tr><td>Forage</td><td class="checkbox-cell"><input type="checkbox" id="nat_13"></td></tr>
+                            <tr><td>Visites / audits / contrôles / études engineering</td><td class="checkbox-cell"><input type="checkbox" id="nat_14"></td></tr>
+                            <tr><td>Travaux d'entretien des abords de la station</td><td class="checkbox-cell"><input type="checkbox" id="nat_15"></td></tr>
+                            <tr><td>Travaux de démolition</td><td class="checkbox-cell"><input type="checkbox" id="nat_16"></td></tr>
+                            <tr><td>Intervention sur portique de lavage</td><td class="checkbox-cell"><input type="checkbox" id="nat_17"></td></tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="nat_autres"></td></tr>
+                            
+                            <tr class="bg-light-grey"><td colspan="2" class="bold text-center">SITUATION PARTICULIERE</td></tr>
+                            <tr><td>Présence de public</td><td class="checkbox-cell"><input type="checkbox" id="sit_1"></td></tr>
+                            <tr><td>Espace confiné / fouille</td><td class="checkbox-cell"><input type="checkbox" id="sit_2"></td></tr>
+                            <tr><td>Travaux en hauteur</td><td class="checkbox-cell"><input type="checkbox" id="sit_3"></td></tr>
+                            <tr><td>Volumes de sécurité</td><td class="checkbox-cell"><input type="checkbox" id="sit_4"></td></tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="sit_autres"></td></tr>
+
+                            <tr class="bg-light-grey"><td colspan="2" class="bold text-center">MOYENS / OUTILS</td></tr>
+                            <tr><td>Manuel</td><td class="checkbox-cell"><input type="checkbox" id="moy_1"></td></tr>
+                            <tr><td>Matériel électrique</td><td class="checkbox-cell"><input type="checkbox" id="moy_2"></td></tr>
+                            <tr><td>Matériel pneumatique</td><td class="checkbox-cell"><input type="checkbox" id="moy_3"></td></tr>
+                            <tr><td>Nacelle</td><td class="checkbox-cell"><input type="checkbox" id="moy_4"></td></tr>
+                            <tr><td>PIR / PIRL</td><td class="checkbox-cell"><input type="checkbox" id="moy_5"></td></tr>
+                            <tr><td>Grue</td><td class="checkbox-cell"><input type="checkbox" id="moy_6"></td></tr>
+                            <tr><td>Échafaudage</td><td class="checkbox-cell"><input type="checkbox" id="moy_7"></td></tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="moy_autres"></td></tr>
+                        </table>
+                    </td>
+
+                    <!-- COL 2: NATURE DES RISQUES -->
+                    <td style="vertical-align: top; padding: 0;">
+                        <table>
+                            <tr><td>Circulation routière</td><td class="checkbox-cell"><input type="checkbox" id="r_1"></td></tr>
+                            <tr><td>Incendie</td><td class="checkbox-cell"><input type="checkbox" id="r_2"></td></tr>
+                            <tr><td>Explosion</td><td class="checkbox-cell"><input type="checkbox" id="r_3"></td></tr>
+                            <tr><td colspan="2" class="bold">Sources d'énergie :</td></tr>
+                            <tr><td>- Risques électriques (BT, HT, panneaux photovoltaïques...)</td><td class="checkbox-cell"><input type="checkbox" id="r_4"></td></tr>
+                            <tr><td>- Risques liés à la pression (air comprimé, eau, gaz...)</td><td class="checkbox-cell"><input type="checkbox" id="r_5"></td></tr>
+                            <tr><td colspan="2" class="bold">Risques de chute :</td></tr>
+                            <tr><td>- de plain-pied</td><td class="checkbox-cell"><input type="checkbox" id="r_6"></td></tr>
+                            <tr><td>- de hauteur</td><td class="checkbox-cell"><input type="checkbox" id="r_7"></td></tr>
+                            <tr><td>- d'objets</td><td class="checkbox-cell"><input type="checkbox" id="r_8"></td></tr>
+                            <tr><td>Éboulement / Écrasement / Ensevelissement</td><td class="checkbox-cell"><input type="checkbox" id="r_9"></td></tr>
+                            <tr><td>Asphyxie</td><td class="checkbox-cell"><input type="checkbox" id="r_10"></td></tr>
+                            <tr><td>Coupure, brûlure, choc...</td><td class="checkbox-cell"><input type="checkbox" id="r_11"></td></tr>
+                            <tr><td>Bruit</td><td class="checkbox-cell"><input type="checkbox" id="r_12"></td></tr>
+                            <tr><td colspan="2" class="bold">Risques chimiques :</td></tr>
+                            <tr><td>- Hydrocarbure</td><td class="checkbox-cell"><input type="checkbox" id="r_13"></td></tr>
+                            <tr><td>- GPLc / GNC / GNL</td><td class="checkbox-cell"><input type="checkbox" id="r_14"></td></tr>
+                            <tr><td>- Autres produits</td><td class="checkbox-cell"><input type="checkbox" id="r_15"></td></tr>
+                            <tr><td>Risque biologiques (légionelle...)</td><td class="checkbox-cell"><input type="checkbox" id="r_16"></td></tr>
+                            <tr><td colspan="2" class="bold">Risques ergonomiques :</td></tr>
+                            <tr><td>- Manipulation de charges</td><td class="checkbox-cell"><input type="checkbox" id="r_17"></td></tr>
+                            <tr><td>- Contrainte de postures</td><td class="checkbox-cell"><input type="checkbox" id="r_18"></td></tr>
+                            <tr><td colspan="2" class="bold">Risques pour l'environnement</td></tr>
+                            <tr><td>- Pollution air</td><td class="checkbox-cell"><input type="checkbox" id="r_19"></td></tr>
+                            <tr><td>- Pollution sol</td><td class="checkbox-cell"><input type="checkbox" id="r_20"></td></tr>
+                            <tr><td>- Pollution eau</td><td class="checkbox-cell"><input type="checkbox" id="r_21"></td></tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="r_autres"></td></tr>
+
+                            <tr class="bg-light-grey"><td colspan="2" class="bold text-center">DOCUMENTS DISPONIBLES</td></tr>
+                            <tr><td>Fiche de Données Sécurité</td><td class="checkbox-cell"><input type="checkbox" id="doc_1"></td></tr>
+                            <tr><td>Document Technique Amiante</td><td class="checkbox-cell"><input type="checkbox" id="doc_2"></td></tr>
+                            <tr><td>Déclaration d'Intention de Commencement de Travaux - DICT</td><td class="checkbox-cell"><input type="checkbox" id="doc_3"></td></tr>
+                            <tr><td>Plans de réseaux</td><td class="checkbox-cell"><input type="checkbox" id="doc_4"></td></tr>
+                            <tr><td>Certificat de dégazage</td><td class="checkbox-cell"><input type="checkbox" id="doc_5"></td></tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="doc_autres"></td></tr>
+                        </table>
+                    </td>
+
+                    <!-- COL 3: PREVENTIONS / HABILITATIONS -->
+                    <td style="vertical-align: top; padding: 0;">
+                        <table>
+                            <tr class="bg-light-grey"><td colspan="2" class="bold">FORMATIONS / HABILITATIONS :</td></tr>
+                            <tr><td>Autorisation de conduite d'un engin de chantier</td><td class="checkbox-cell"><input type="checkbox" id="hab_1"></td></tr>
+                            <tr><td>Habilitation électrique</td><td class="checkbox-cell"><input type="checkbox" id="hab_2"></td></tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="hab_autres"></td></tr>
+
+                            <tr class="bg-light-grey"><td colspan="2" class="bold text-center">MESURES PRÉVENTIVES</td></tr>
+                            <tr class="italic"><td colspan="2" class="text-center">À la charge de la station-service</td></tr>
+                            <tr><td>Arrêt de la distribution : partiel <input type="checkbox" id="m_st_1"> total</td><td class="checkbox-cell"><input type="checkbox" id="m_st_2"></td></tr>
+                            <tr><td>Fermeture de la station</td><td class="checkbox-cell"><input type="checkbox" id="m_st_3"></td></tr>
+                            <tr><td colspan="2">Arrêt d'une autre activité (précisez) <input type="text" id="m_st_autres"></td></tr>
+
+                            <tr class="italic"><td colspan="2" class="text-center">À la charge de la / des entreprise(s) extérieure(s)</td></tr>
+                            <tr><td>Arrêt des travaux pendant le dépotage</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_1"></td></tr>
+                            <tr><td>Repérage physique préalable des réseaux enterrés (câbles électriques, hydrocarbures, utilités, téléphone, fibre...)</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_2"></td></tr>
+                            <tr><td>Mise à la terre des équipements et test</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_3"></td></tr>
+                            <tr><td>Surveillance permanente par un 2ème intervenant</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_4"></td></tr>
+                            <tr><td>Analyse d'atmosphère en continu</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_5"></td></tr>
+                            <tr><td>Extincteurs adaptés</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_6"></td></tr>
+                            <tr><td>Réception des échafaudages</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_7"></td></tr>
+                            <tr><td>Obturation des égouts / regards</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_8"></td></tr>
+                            <tr><td>Consignation des réseaux électriques / hydrauliques</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_9"></td></tr>
+                            <tr><td>Outillage / matériel ATEX</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_10"></td></tr>
+                            <tr><td>Balisage de la zone, aide à la circulation</td><td class="checkbox-cell"><input type="checkbox" id="m_ext_11"></td></tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="m_ext_autres"></td></tr>
+
+                            <tr><td colspan="2" class="bold">Port d'EPI et autres équipements spécifiques :</td></tr>
+                            <tr><td>- Appareil respiratoire, ventilation forcée</td><td class="checkbox-cell"><input type="checkbox" id="epi_1"></td></tr>
+                            <tr><td>- Harnais, baudrier, filet de sécurité, sangle de retenue</td><td class="checkbox-cell"><input type="checkbox" id="epi_2"></td></tr>
+                            <tr><td>- Mise à disposition casque anti-bruit</td><td class="checkbox-cell"><input type="checkbox" id="epi_3"></td></tr>
+                            <tr><td>- Aide à la manutention</td><td class="checkbox-cell"><input type="checkbox" id="epi_4"></td></tr>
+                            <tr><td colspan="2">- Autres (précisez) <input type="text" id="epi_autres"></td></tr>
+
+                            <tr><td colspan="2" class="bold">Permis spécifique :</td></tr>
+                            <tr>
+                                <td>- Permis de feu <input type="checkbox" id="pf_1"> Permis de levage <input type="checkbox" id="pf_2"> Permis de fouille <input type="checkbox" id="pf_3"></td>
+                                <td class="checkbox-cell"><input type="checkbox" id="permis_spec"></td>
+                            </tr>
+                            <tr><td colspan="2">Autres (précisez) <input type="text" id="permis_autres"></td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- VALIDATION AVANT LES TRAVAUX -->
+            <table style="margin-bottom: 3px;">
+                <tr class="bg-light-grey">
+                    <td colspan="2" class="bold text-center">VALIDATION AVANT LES TRAVAUX</td>
+                </tr>
+                <tr>
+                    <td style="width: 50%; vertical-align: top;">
+                        <div class="bold text-center">ENTREPRISE(S) EXTÉRIEURE(S) INTERVENANTE(S)</div>
+                        <table style="margin-top: 2px;">
+                            <tr><td style="width: 40%;">1- Nom: <input type="text" id="v1_nom"></td><td style="width: 60%;">Signature: <div class="sig-placeholder" onclick="openSignatureModal('v1_sig')">Cliquer pour signer</div><img id="v1_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('v1_sig')"></td></tr>
+                            <tr><td>2- Nom: <input type="text" id="v2_nom"></td><td>Signature: <div class="sig-placeholder" onclick="openSignatureModal('v2_sig')">Cliquer pour signer</div><img id="v2_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('v2_sig')"></td></tr>
+                            <tr><td>3- Nom: <input type="text" id="v3_nom"></td><td>Signature: <div class="sig-placeholder" onclick="openSignatureModal('v3_sig')">Cliquer pour signer</div><img id="v3_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('v3_sig')"></td></tr>
+                            <tr><td>4- Nom: <input type="text" id="v4_nom"></td><td>Signature: <div class="sig-placeholder" onclick="openSignatureModal('v4_sig')">Cliquer pour signer</div><img id="v4_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('v4_sig')"></td></tr>
+                            <tr><td>5- Nom: <input type="text" id="v5_nom"></td><td>Signature: <div class="sig-placeholder" onclick="openSignatureModal('v5_sig')">Cliquer pour signer</div><img id="v5_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('v5_sig')"></td></tr>
+                            <tr><td>6- Nom: <input type="text" id="v6_nom"></td><td>Signature: <div class="sig-placeholder" onclick="openSignatureModal('v6_sig')">Cliquer pour signer</div><img id="v6_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('v6_sig')"></td></tr>
+                        </table>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;">
+                        <div class="bold text-center">RESPONSABLE DE LA STATION (OU SON REPRÉSENTANT)</div>
+                        <div style="margin-top: 5px;">Date : <input type="date" id="v_resp_date" style="width: 120px;"> Heure : <input type="time" id="v_resp_heure" style="width: 80px;"></div>
+                        <div style="margin-top: 5px;">Nom : <input type="text" id="v_resp_nom" style="width: 80%;"></div>
+                        <div style="margin-top: 10px;">Signature :</div>
+                        <div class="sig-placeholder" onclick="openSignatureModal('v_resp_sig')" style="height: 50px;">Cliquer pour signer au stylet</div>
+                        <img id="v_resp_sig" class="sig-preview" style="display:none; height: 50px;" onclick="openSignatureModal('v_resp_sig')">
+                    </td>
+                </tr>
+            </table>
+
+            <!-- VALIDATION APRES LES TRAVAUX -->
+            <table style="margin-bottom: 3px;">
+                <tr class="bg-light-grey">
+                    <td colspan="2" class="bold text-center">VALIDATION APRÈS LES TRAVAUX</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <input type="checkbox" id="fin_travaux_ok"> Le travail est terminé 
+                        <span style="margin-left: 20px;"><input type="checkbox" id="fin_travaux_non"> Le travail n'est pas terminé</span>
+                        <span style="margin-left: 20px;"><input type="checkbox" id="fin_station_ok"> La station est rendue à une exploitation normale</span>
+                        <div style="margin-top: 2px;"><input type="checkbox" id="reprise_prevue"> Le chantier a été laissé propre et en sécurité, la reprise du travail fera l'objet d'une nouvelle autorisation de travail prévue le : <input type="date" id="date_reprise" style="width: 120px;"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 50%; vertical-align: top;">
+                        <div class="bold text-center">ENTREPRISE(S) EXTÉRIEURE(S) INTERVENANTE(S)</div>
+                        <table>
+                            <tr><td style="width:30%;">1- Nom: <input type="text" id="va1_nom"></td><td style="width:40%;">Sig: <div class="sig-placeholder" onclick="openSignatureModal('va1_sig')">Signer</div><img id="va1_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('va1_sig')"></td><td style="width:30%;">Date: <input type="date" id="va1_date"></td></tr>
+                            <tr><td>2- Nom: <input type="text" id="va2_nom"></td><td>Sig: <div class="sig-placeholder" onclick="openSignatureModal('va2_sig')">Signer</div><img id="va2_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('va2_sig')"></td><td>Date: <input type="date" id="va2_date"></td></tr>
+                            <tr><td>3- Nom: <input type="text" id="va3_nom"></td><td>Sig: <div class="sig-placeholder" onclick="openSignatureModal('va3_sig')">Signer</div><img id="va3_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('va3_sig')"></td><td>Date: <input type="date" id="va3_date"></td></tr>
+                            <tr><td>4- Nom: <input type="text" id="va4_nom"></td><td>Sig: <div class="sig-placeholder" onclick="openSignatureModal('va4_sig')">Signer</div><img id="va4_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('va4_sig')"></td><td>Date: <input type="date" id="va4_date"></td></tr>
+                            <tr><td>5- Nom: <input type="text" id="va5_nom"></td><td>Sig: <div class="sig-placeholder" onclick="openSignatureModal('va5_sig')">Signer</div><img id="va5_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('va5_sig')"></td><td>Date: <input type="date" id="va5_date"></td></tr>
+                            <tr><td>6- Nom: <input type="text" id="va6_nom"></td><td>Sig: <div class="sig-placeholder" onclick="openSignatureModal('va6_sig')">Signer</div><img id="va6_sig" class="sig-preview" style="display:none;" onclick="openSignatureModal('va6_sig')"></td><td>Date: <input type="date" id="va6_date"></td></tr>
+                        </table>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;">
+                        <div class="bold text-center">RESPONSABLE DE LA STATION (OU SON REPRÉSENTANT)</div>
+                        <div style="margin-top: 5px;">Date : <input type="date" id="va_resp_date" style="width: 120px;"> Heure : <input type="time" id="va_resp_heure" style="width: 80px;"></div>
+                        <div style="margin-top: 5px;">Nom : <input type="text" id="va_resp_nom" style="width: 80%;"></div>
+                        <div style="margin-top: 5px;">Signature :</div>
+                        <div class="sig-placeholder" onclick="openSignatureModal('va_resp_sig')" style="height: 40px;">Cliquer pour signer</div>
+                        <img id="va_resp_sig" class="sig-preview" style="display:none; height: 40px;" onclick="openSignatureModal('va_resp_sig')">
+                    </td>
+                </tr>
+            </table>
+
+            <!-- FOOTER LEGAL -->
+            <div class="text-center bold uppercase" style="font-size: 8px; margin-top: 3px;">
+                CE PLAN DE PREVENTION VAUT AUTORISATION DE TRAVAIL ET N'EST VALABLE QU'UNE JOURNÉE
+            </div>
+            <div class="italic text-center" style="font-size: 6.5px; margin-top: 2px;">
+                Feuillet blanc : Entreprise Extérieure – Feuillet jaune : Entreprise Utilisatrice (Station) | Toute reproduction même partielle sur quelque support que ce soit interdit pour tout pays - Edition du 01/03/2020
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SIGNATURE MODAL -->
+    <div class="modal" id="sigModal">
+        <div class="modal-content">
+            <h3>Signature Manuscrite (Stylet S-Pen)</h3>
+            <canvas id="sigCanvas" class="signature-canvas"></canvas>
+            <div style="margin-top: 10px; display: flex; justify-content: space-between;">
+                <button class="btn btn-danger" onclick="clearCanvas()">Effacer</button>
+                <button class="btn btn-secondary" onclick="closeSignatureModal()">Annuler</button>
+                <button class="btn btn-success" onclick="saveSignature()">Valider Signature</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA & APPLICATION LOGIC -->
+    <script>
+        // Automatic Today's Date
+        document.addEventListener("DOMContentLoaded", () => {
+            const today = new Date().toISOString().split('T')[0];
+            if(!document.getElementById('date_travaux').value) {
+                document.getElementById('date_travaux').value = today;
+            }
+            if(!document.getElementById('v_resp_date').value) {
+                document.getElementById('v_resp_date').value = today;
+            }
+            if(!document.getElementById('va_resp_date').value) {
+                document.getElementById('va_resp_date').value = today;
+            }
+
+            // Restore saved user company / name
+            if(localStorage.getItem('my_company_cachet')) {
+                document.getElementById('cachet_station').value = localStorage.getItem('my_company_cachet');
+            }
+            if(localStorage.getItem('my_resp_nom')) {
+                document.getElementById('v_resp_nom').value = localStorage.getItem('my_resp_nom');
+                document.getElementById('va_resp_nom').value = localStorage.getItem('my_resp_nom');
+            }
+
+            // Setup Auto-Save on inputs change
+            document.querySelectorAll('input, textarea').forEach(elem => {
+                elem.addEventListener('change', autoSave);
+            });
+        });
+
+        // Auto Save to LocalStorage
+        function autoSave() {
+            const formData = {};
+            document.querySelectorAll('input, textarea').forEach(elem => {
+                if(elem.type === 'checkbox') {
+                    formData[elem.id] = elem.checked;
+                } else {
+                    formData[elem.id] = elem.value;
+                }
+            });
+            // Save Images/Signatures
+            document.querySelectorAll('.sig-preview').forEach(img => {
+                formData[img.id] = img.src;
+                formData[img.id + '_visible'] = img.style.display !== 'none';
+            });
+
+            localStorage.setItem('current_ppj_draft', JSON.stringify(formData));
+            
+            // Memorize default company info
+            const cachet = document.getElementById('cachet_station').value;
+            const respNom = document.getElementById('v_resp_nom').value;
+            if(cachet) localStorage.setItem('my_company_cachet', cachet);
+            if(respNom) localStorage.setItem('my_resp_nom', respNom);
+        }
+
+        // Save Data explicitly
+        function saveData() {
+            autoSave();
+            const draft = localStorage.getItem('current_ppj_draft');
+            const history = JSON.parse(localStorage.getItem('ppj_history') || '[]');
+            history.push({
+                timestamp: new Date().toISOString(),
+                date: document.getElementById('date_travaux').value,
+                data: JSON.parse(draft)
+            });
+            localStorage.setItem('ppj_history', JSON.stringify(history));
+            alert('Formulaire PPJ sauvegardé avec succès !');
+        }
+
+        // Duplicate Previous Form
+        function duplicatePrevious() {
+            const draft = localStorage.getItem('current_ppj_draft');
+            if(!draft) {
+                alert('Aucun formulaire précédent trouvé en mémoire.');
+                return;
+            }
+            const data = JSON.parse(draft);
+            Object.keys(data).forEach(id => {
+                const elem = document.getElementById(id);
+                if(elem) {
+                    if(elem.type === 'checkbox') {
+                        elem.checked = data[id];
+                    } else if(elem.tagName === 'IMG') {
+                        elem.src = data[id];
+                        elem.style.display = data[id + '_visible'] ? 'block' : 'none';
+                        const placeholder = elem.previousElementSibling;
+                        if(placeholder && placeholder.classList.contains('sig-placeholder')) {
+                            placeholder.style.display = data[id + '_visible'] ? 'none' : 'flex';
+                        }
+                    } else {
+                        elem.value = data[id];
+                    }
+                }
+            });
+            // Force current date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date_travaux').value = today;
+            alert('Formulaire précédent dupliqué ! Date mise à jour.');
+        }
+
+        // Clear Form
+        function clearForm() {
+            if(confirm('Voulez-vous vraiment effacer tout le formulaire ?')) {
+                document.querySelectorAll('input[type="text"], input[type="time"], textarea').forEach(e => e.value = '');
+                document.querySelectorAll('input[type="checkbox"]').forEach(e => e.checked = false);
+                document.querySelectorAll('.sig-preview').forEach(img => {
+                    img.src = '';
+                    img.style.display = 'none';
+                    if(img.previousElementSibling) img.previousElementSibling.style.display = 'flex';
+                });
+                localStorage.removeItem('current_ppj_draft');
+            }
+        }
+
+        // SIGNATURE CANVAS LOGIC (S-PEN / STYLET SUPPORT)
+        let activeSigId = null;
+        const modal = document.getElementById('sigModal');
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        function openSignatureModal(id) {
+            activeSigId = id;
+            modal.style.display = 'flex';
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#000080'; // Dark Blue ink
+            clearCanvas();
+        }
+
+        function closeSignatureModal() {
+            modal.style.display = 'none';
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX;
+            let clientY = e.clientY;
+            if(e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            }
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if(!isDrawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        });
+
+        canvas.addEventListener('pointerup', () => { isDrawing = false; });
+
+        function saveSignature() {
+            if(!activeSigId) return;
+            const dataUrl = canvas.toDataURL('image/png');
+            const img = document.getElementById(activeSigId);
+            img.src = dataUrl;
+            img.style.display = 'block';
+            if(img.previousElementSibling && img.previousElementSibling.classList.contains('sig-placeholder')) {
+                img.previousElementSibling.style.display = 'none';
+            }
+            closeSignatureModal();
+            autoSave();
+        }
+    </script>
+</body>
+</html>

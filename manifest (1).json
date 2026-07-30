@@ -1,0 +1,21 @@
+{
+  "short_name": "PPJ",
+  "name": "Plan de Prévention Journalier",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#525659",
+  "theme_color": "#222222",
+  "display": "standalone",
+  "orientation": "portrait"
+}
